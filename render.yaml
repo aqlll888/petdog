@@ -1,0 +1,7 @@
+﻿services:
+  - type: web
+    name: our-dog
+    runtime: node
+    plan: free
+    startCommand: node server.js
+    autoDeploy: true

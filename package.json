@@ -1,0 +1,13 @@
+﻿{
+    "name":  "our-dog",
+    "version":  "1.0.0",
+    "private":  true,
+    "description":  "我们的小狗 - 两个人一起养的电子宠物",
+    "main":  "server.js",
+    "scripts":  {
+                    "start":  "node server.js"
+                },
+    "engines":  {
+                    "node":  "\u003e=18"
+                }
+}

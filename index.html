@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="小狗">
+<meta name="theme-color" content="#ffeef4">
+<title>我们的小狗</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-who="her" data-stage="pup">
+
+<div class="phone">
+  <div class="safe-top"></div>
+
+  <!-- 顶栏 -->
+  <header class="topbar">
+    <div class="who-chip" id="whoChip">
+      <span class="ava" id="whoAva"></span>
+      <span class="who-name" id="whoName">宝贝</span>
+    </div>
+    <div class="top-right">
+      <button class="icon-btn note-btn" id="btnNote" aria-label="留言">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7A2.5 2.5 0 0 1 17.5 16H9l-5 4v-4z" stroke-linejoin="round"/></svg>
+        <i class="dot" id="noteDot"></i>
+      </button>
+      <button class="icon-btn" id="btnLoveTop" aria-label="情话">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20.3s-7.5-4.4-7.5-9.2a4.2 4.2 0 0 1 7.5-2.6 4.2 4.2 0 0 1 7.5 2.6c0 4.8-7.5 9.2-7.5 9.2z" stroke-linejoin="round"/></svg>
+        <i class="dot" id="loveDot" style="display:none"></i>
+      </button>
+      <button class="icon-btn" id="btnSetting" aria-label="设置">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h.1a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- 狗 -->
+  <section class="stage" id="stage">
+    <div class="sky" id="sky"></div>
+    <div class="sun"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="scene-ground"></div>
+    <div class="grass"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="bubble" id="bubble">汪！</div>
+    <div class="dog-wrap" id="dogWrap">
+      <div class="dog" id="dog"></div>
+    </div>
+    <div class="pet-name-row">
+      <h1 id="petName">金毛</h1>
+      <span class="age-chip" id="ageChip">第 1 天 · 幼犬</span>
+    </div>
+    <div class="growth">
+      <div class="growth-bar"><i id="growthFill"></i></div>
+      <div class="growth-txt" id="growthTxt">距离长大还有 7 天</div>
+    </div>
+    <div class="fx" id="fx"></div>
+  </section>
+
+  <!-- 特别提醒提示 -->
+  <div class="pin-bar" id="pinBar"></div>
+
+  <!-- 纪念日 -->
+  <div class="anni-bar" id="anniBar">
+    <span id="anniText">点这里，设一个你们在一起的日子</span>
+  </div>
+
+  <!-- 状态 -->
+  <section class="stats">
+    <div class="stat" data-k="hunger"><span class="ico">🍖</span><div class="bar"><i></i></div><span class="val">80</span></div>
+    <div class="stat" data-k="mood"><span class="ico">💛</span><div class="bar"><i></i></div><span class="val">80</span></div>
+    <div class="stat" data-k="energy"><span class="ico">⚡</span><div class="bar"><i></i></div><span class="val">80</span></div>
+    <div class="stat" data-k="clean"><span class="ico">💧</span><div class="bar"><i></i></div><span class="val">80</span></div>
+    <div class="bond"><span>亲密度</span><b id="bondVal">0</b></div>
+  </section>
+
+  <!-- 动作 -->
+  <section class="actions">
+    <button class="act" data-act="feed"><span class="emo">🥣</span><em>喂饭</em><b class="badge" id="mealLeft">3/3</b></button>
+    <button class="act" data-act="pet"><span class="emo">🤲</span><em>摸摸</em></button>
+    <button class="act" data-act="play"><span class="emo">🎾</span><em>玩球</em></button>
+    <button class="act" data-act="wash"><span class="emo">🛁</span><em>洗澡</em></button>
+    <button class="act wide" data-act="sleep"><span class="emo">🌙</span><em>睡觉</em></button>
+    <button class="act wide" data-act="hug"><span class="emo">🤗</span><em>抱抱</em></button>
+    <button class="act wide" data-act="heart"><span class="emo">💗</span><em>念留言</em></button>
+  </section>
+
+  <!-- 动态 -->
+  <section class="feed-list">
+    <div class="feed-title">我们为它做的</div>
+    <div id="logList"></div>
+  </section>
+</div>
+
+<!-- 面板 -->
+<div class="mask" id="mask"></div>
+
+<!-- 设置 -->
+<div class="sheet" id="sheetSet">
+  <div class="sheet-head"><b>设置</b><button class="x" data-close>✕</button></div>
+  <div class="sheet-body">
+    <div class="row"><span>它叫什么</span><button class="link" id="btnRename">改名</button><b id="setName">金毛</b></div>
+    <div class="row"><span>是什么狗</span><button class="link" id="btnBreed">更换</button><b id="setBreed">金毛</b></div>
+    <div class="row"><span>我的名字</span><button class="link" id="btnMyName">改名</button><b id="setMyName">宝贝</b></div>
+    <div class="row"><span>现在是谁在陪它</span><button class="link" id="btnWho">切换</button><b id="setWho">宝贝</b></div>
+    <div class="row"><span>两台手机同步</span><button class="link" id="btnPair">配对</button><b id="setPair">未配对</b></div>
+    <div class="row"><span>纪念日</span><button class="link" id="btnAnni">设置</button><b id="setAnni">未设置</b></div>
+    <div class="row"><span>我们的相册</span><button class="link" id="btnPhoto">打开</button><b id="setPhoto">0 张</b></div>
+    <div class="row"><span>小狗叫声</span><button class="link" id="btnSound">切换</button><b id="setSound">开</b></div>
+    
+    <div class="row"><span>装到手机桌面</span><button class="link" id="btnInstall">看方法</button><b></b></div>
+    <div class="row"><span>新的开始</span><button class="link danger" id="btnReset">重新领养</button><b></b></div>
+    <p class="hint">它不会死，饿了只会没精神。你们关掉手机的时间也会算进去。</p>
+  </div>
+</div>
+
+<!-- 改名 -->
+<div class="sheet" id="sheetName">
+  <div class="sheet-head"><b>给它起个名字</b><button class="x" data-close>✕</button></div>
+  <div class="sheet-body">
+    <input id="nameInput" maxlength="8" placeholder="比如 大金、旺财、奶糖">
+    <div class="quick" id="nameQuick"></div>
+    <button class="primary" id="btnNameOk">就叫这个名字</button>
+  </div>
+</div>
+
+<!-- 换狗 -->
+<div class="sheet" id="sheetBreed">
+  <div class="sheet-head"><b>想养哪种狗</b><button class="x" data-close>✕</button></div>
+  <div class="sheet-body">
+    <div class="breeds" id="breedList"></div>
+    <p class="hint">换品种不会让它变回小狗，年龄和你们养的记录都留着。</p>
+  </div>
+</div>
+
+<!-- 纪念日 -->
+<div class="sheet" id="sheetAnni">
+  <div class="sheet-head"><b>纪念日</b><button class="x" data-close>✕</button></div>
+  <div class="sheet-body">
+    <p class="hint" style="margin-top:0">选一个你们在一起的日子，小狗会帮你们数着。</p>
+    <label class="field"><span>在一起的日子</span><input type="date" id="anniDate"></label>
+    <div class="row" style="margin-top:6px"><span>已经在一起</span><b id="anniDays">未设置</b></div>
+    <div class="divider"></div>
+    <p class="inst-t" style="margin-top:0">还可以加倒数日</p>
+    <div class="cd-form">
+      <input id="cdTitle" maxlength="10" placeholder="名字，如 宝宝生日">
+      <input type="date" id="cdDate">
+    </div>
+    <button class="primary" id="btnCdAdd">加一个</button>
+    <div id="cdList" class="love-list" style="margin-top:12px"></div>
+  </div>
+</div>
+
+<!-- 相册 -->
+<div class="sheet" id="sheetPhoto">
+  <div class="sheet-head"><b>我们的相册</b><button class="x" data-close>✕</button></div>
+  <div class="sheet-body">
+    <p class="hint" style="margin-top:0">放你们自己的照片。加进去会同步到对方手机上，两个人都能看到。</p>
+    <input type="file" id="photoInput" accept="image/*" multiple hidden>
+    <button class="primary" id="btnAddPhoto">＋ 加照片</button>
+    <div class="photo-grid" id="photoGrid"></div>
+    <p class="hint" id="photoHint">还可以放 12 张</p>
+  </div>
+</div>
+
+<!-- 大图 -->
+<div class="photo-view" id="photoView">
+  <img id="photoBig" alt="">
+  <button class="x" id="photoClose">✕</button>
+</div>
+
+<!-- 情话库 -->
+<div class="sheet" id="sheetLove">
+  <div class="sheet-head"><b>我的情话</b><button class="x" data-close>✕</button></div>
+  <div class="sheet-body">
+    <p class="hint" style="margin-top:0">点「抱抱」时狗会念对方写的情话，特别提醒的优先。</p>
+    <div class="note-input">
+      <input id="loveInput" maxlength="40" placeholder="比如：没事的，我在呢">
+      <button class="primary" id="btnLoveAdd">加上</button>
+    </div>
+    <label class="pin-row"><input type="checkbox" id="lovePin"><span>设为特别提醒（对方打开会弹窗，抱抱时优先念这条）</span></label>
+    <div id="loveList" class="love-list"></div>
+    <button class="ghost" id="btnLoveReset">清空情话库</button>
+  </div>
+</div>
+
+<!-- 我的名字 -->
+<div class="sheet" id="sheetMyname">
+  <div class="sheet-head"><b>你叫什么</b><button class="x" data-close>✕</button></div>
+  <div class="sheet-body">
+    <input id="myNameInput" maxlength="6" placeholder="比如 宝贝、老婆、我">
+    <div class="quick" id="myNameQuick"></div>
+    <button class="primary" id="btnMyNameOk">就叫这个</button>
+    <p class="hint">这个名字会同步到对方手机上：Ta 看到的每条动态都会写成「你的名字 给奶糖喂了饭」。</p>
+  </div>
+</div>
+
+<!-- 配对 -->
+<div class="sheet" id="sheetPair">
+  <div class="sheet-head"><b>两台手机养同一只</b><button class="x" data-close>✕</button></div>
+  <div class="sheet-body">
+    <p class="hint" style="margin-top:0">把下面这 6 位配对码发给她，她在自己手机上输入同一个码，两个人从此养的是同一只狗。</p>
+    <div class="code" id="pairCode">------</div>
+    <button class="primary" id="btnCopyCode">复制配对码</button>
+    <div class="row" style="margin-top:18px"><span>服务器</span><button class="link" id="btnServer">设置</button><b id="setServer">未设置</b></div>
+    <p class="hint">没有服务器时，只能本机玩。设置一个地址后，两个人随时同步。</p>
+  </div>
+</div>
+
+<!-- 服务器地址 -->
+<div class="sheet" id="sheetServer">
+  <div class="sheet-head"><b>同步服务器</b><button class="x" data-close>✕</button></div>
+  <div class="sheet-body">
+    <input id="serverInput" placeholder="https://你的服务地址">
+    <button class="primary" id="btnServerOk">保存</button>
+    <p class="hint">填我给你的那个地址即可，例如 http://192.168.1.8:8787 或 https://xxx.vercel.app</p>
+  </div>
+</div>
+
+<!-- 留言板 -->
+<div class="sheet" id="sheetNote">
+  <div class="sheet-head"><b>留给对方的话</b><button class="x" data-close>✕</button></div>
+  <div class="sheet-body">
+    <div class="note-input">
+      <input id="noteInput" maxlength="60" placeholder="写一句给 Ta 的话，狗会带过去">
+      <button class="primary" id="btnNoteSend">留下</button>
+    </div>
+    <label class="pin-row"><input type="checkbox" id="notePin"><span>设为特别提醒（对方打开会弹窗，狗也优先念这条）</span></label>
+    <div id="noteList" class="note-list"></div>
+    <p class="hint">留言会跟着小狗一起同步到对方手机上，Ta 打开就能看见。</p>
+  </div>
+</div>
+
+<!-- 特别提醒弹窗 -->
+<div class="sheet alert-sheet" id="sheetAlert">
+  <div class="sheet-head"><b>📌 特别提醒</b><button class="x" data-close>✕</button></div>
+  <div class="sheet-body">
+    <div id="alertBody" class="alert-body"></div>
+    <div class="alert-btns">
+      <button class="primary" id="btnAlertRead">让小狗念给我听</button>
+      <button class="ghost" id="btnAlertOk">知道了</button>
+    </div>
+  </div>
+</div>
+
+<!-- 安装方法 -->
+<div class="sheet" id="sheetInstall">
+  <div class="sheet-head"><b>装到手机桌面</b><button class="x" data-close>✕</button></div>
+  <div class="sheet-body" id="installBody"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="dog.js"></script>
+<script src="sync.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
